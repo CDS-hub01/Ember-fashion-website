@@ -1,44 +1,47 @@
-# EMBER — Luxury Fashion E-Commerce Website
+# EMBER | Luxury Fashion Storefront
 
-A multi-page luxury fashion e-commerce website built with HTML, CSS and vanilla JavaScript. EMBER is a frontend portfolio project that demonstrates product browsing, product details and shopping-cart interactions without a backend or JavaScript framework.
+EMBER is a multi-page fashion storefront built with HTML, CSS, and vanilla JavaScript. The project uses an editorial-inspired visual style to present a small product collection and demonstrate common e-commerce interactions in the browser.
 
-## Overview
-
-EMBER is a fictional luxury fashion storefront with an editorial-inspired design. Visitors can explore the collection, view individual products, choose available options and manage a shopping cart.
+It is a frontend portfolio project. It does not process payments, submit orders to a server, or connect to an inventory or customer-management system.
 
 ## Features
 
-- **Product catalogue:** Products are rendered dynamically from JavaScript data.
-- **Product filtering and sorting:** Browse products by category and sort by price.
-- **Product details:** View product information and image galleries, select a size and adjust quantity.
-- **Shopping cart:** Add products, remove items and update quantities.
-- **Cart persistence:** Cart contents are saved in the browser using `localStorage`.
-- **Responsive navigation:** Mobile-friendly hamburger navigation.
-- **Lookbook and brand pages:** Separate pages for editorial content and the brand story.
-- **Newsletter form interaction:** Email validation with an on-page confirmation message.
-- **Toast notifications:** Feedback for shopping-cart interactions.
+- **Homepage:** Editorial hero section and dynamically rendered featured products.
+- **Shop catalogue:** Browse the product collection, filter by category, and sort by featured order, price, or newest item.
+- **Product details:** Open a product using its URL ID, view its image gallery, select a size, adjust quantity, and add it to the bag.
+- **Shopping bag:** Review selected products, sizes, quantities, and subtotal, and remove items.
+- **Persistent cart:** Save cart contents in browser `localStorage` so they remain after a page reload in the same browser.
+- **Lookbook:** Browse a fashion editorial image grid.
+- **About page:** Read the fictional brand story and its stated values.
+- **Newsletter interaction:** Validate an email address and show an on-page confirmation message. No email is sent or stored.
+- **Responsive navigation:** Use the mobile hamburger menu, which closes after a navigation link is selected or when clicking outside the navigation.
+- **Toast feedback:** Display short messages for cart interactions.
 
 ## Pages
 
-| File | Description |
-|---|---|
-| `index.html` | Homepage and featured content |
-| `shop.html` | Product collection with category filters and sorting |
-| `product.html` | Product details, gallery and purchase options |
-| `cart.html` | Shopping cart and order summary |
-| `lookbook.html` | Editorial lookbook |
-| `about.html` | Brand story |
+| File | Purpose |
+| --- | --- |
+| `index.html` | Homepage and featured products |
+| `shop.html` | Product catalogue, category filters, and sorting |
+| `product.html` | Product detail page populated from the `?id=` URL parameter |
+| `cart.html` | Shopping bag and order summary |
+| `lookbook.html` | Editorial image gallery |
+| `about.html` | Brand story and values |
 
-## Built With
+## Technology
 
-- **HTML5** — page structure
-- **CSS3** — styling, responsive layouts, Grid and Flexbox
-- **Vanilla JavaScript (ES6+)** — product data, rendering and interactions
-- **localStorage** — browser-based cart persistence
-- **URLSearchParams** — reading product information from URL parameters
-- **Font Awesome and Google Fonts** — icons and typography
+- **HTML5** for page structure
+- **CSS3** for layout, styling, and responsive behaviour
+- **Vanilla JavaScript** for product data, rendering, event handling, and cart logic
+- **Browser localStorage** for cart persistence
+- **URLSearchParams** for reading product IDs from the page URL
+- **Font Awesome** for icons
+- **Google Fonts** for typography
+- **Unsplash-hosted images** for product and editorial imagery
 
-## Project Structure
+No JavaScript framework, package installation, or build process is required.
+
+## Project structure
 
 ```text
 Ember-fashion-website/
@@ -53,7 +56,7 @@ Ember-fashion-website/
 └── README.md
 ```
 
-## Run Locally
+## Run locally
 
 1. Clone the repository:
 
@@ -62,40 +65,55 @@ Ember-fashion-website/
    ```
 
 2. Open the project folder in your code editor.
-3. Launch `index.html` with a local development server, such as the **Live Server** extension in Visual Studio Code.
+3. Start a local development server, such as the Live Server extension in Visual Studio Code.
+4. Visit the local URL and open `index.html`.
 
-No package installation or build step is required.
+A local server is recommended for consistent browser behaviour. The fonts, icons, and images are loaded from external services, so those assets require an internet connection.
 
-## How the Cart Works
+## Product and cart behaviour
 
-Product and cart interactions are handled in the browser with JavaScript. Cart information is stored in `localStorage`, so it remains available when the visitor reloads the site in the same browser. This is a frontend demonstration and does not create a server-side order.
+The product catalogue is a static JavaScript array in `Fashion.js`. Each product includes its name, category, price, description, available sizes, image URLs, and featured/new flags.
 
-## Current Limitations
+Prices are displayed in Nigerian naira (`₦`). Product detail pages read a product ID from the URL, for example:
 
-- There is no backend, database or user authentication system.
-- Checkout is a demonstration only; no order is submitted.
-- No real payment provider is connected.
-- The newsletter form validates the entered email and displays a confirmation message, but does not subscribe the visitor to a mailing list.
-- Cart data is stored locally in the visitor's browser and is not synchronised across devices.
+```text
+product.html?id=3
+```
 
-## Learning Objectives
+The cart stores product IDs, selected sizes, and quantities in the `ember_cart` localStorage entry. Adding the same product in the same size increases its quantity. The cart page calculates the subtotal from the product data and allows items to be removed.
 
-This project demonstrates practical use of:
+## Demo limitations and security notes
 
-- Structuring a multi-page website with HTML
-- Building responsive layouts with CSS
-- Rendering and updating interface content with JavaScript
-- Working with arrays, objects, and array methods
-- Handling user events and form validation
-- Passing page data through URL parameters
-- Persisting frontend state with `localStorage`
+EMBER demonstrates frontend interactions only. Keep these limitations in mind:
+
+- **No backend or database:** Product data is defined in JavaScript, and cart data stays in the current browser.
+- **No customer accounts:** There is no registration, login, or account-based cart.
+- **No real checkout:** The checkout button only displays a “coming soon” message. No order is created and no payment is collected.
+- **No live inventory or pricing:** Product availability and prices are static demo data.
+- **Newsletter is not connected:** The form performs basic email-format validation and displays a confirmation locally. It does not subscribe the address to a mailing list.
+- **Local storage is user-controlled:** Visitors can inspect, edit, or clear cart data through their browser. It must not be treated as trusted order data.
+- **External assets:** Product and editorial images, fonts, and icons rely on third-party hosting.
+
+A production storefront would need server-side product and inventory data, validated order processing, secure customer authentication if accounts are introduced, a trusted payment provider, and server-side validation of all submitted cart and checkout information.
+
+## What this project demonstrates
+
+- Building a multi-page website with shared JavaScript behaviour.
+- Modelling catalogue data with arrays and objects.
+- Rendering product cards and detail views from data.
+- Using `filter()`, `sort()`, `map()`, `find()`, and `reduce()` for catalogue and cart operations.
+- Handling user interactions and form validation.
+- Passing state between pages through URL query parameters.
+- Persisting simple frontend state with `localStorage`.
+- Creating responsive layouts with CSS Grid, Flexbox, and media queries.
 
 ## Author
 
 **Christian Sokari (CDS)**
 
-[LinkedIn](https://www.linkedin.com/in/christian-sokari-53a682281)
+- GitHub: [@CDS-hub01](https://github.com/CDS-hub01)
+- LinkedIn: [Christian Sokari](https://www.linkedin.com/in/christian-sokari-53a682281)
 
 ---
 
-This project was created for frontend development practice and portfolio demonstration.
+EMBER is a fictional fashion storefront created for frontend development practice and portfolio demonstration.
